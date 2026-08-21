@@ -1,0 +1,9 @@
+timestamp,agent,category,file_affected,statement
+2026-07-15 09:12 CDT,Claude,admin,AGENTS.md,"Adopted the governance template: AGENTS.md, log_book/, OPEN_QUESTIONS.md, decisions/ and front_matter/ instantiated; placeholders filled."
+2026-07-15 09:56 CDT,Claude,decision,AGENTS.md,"Timezone set to America/Chicago and agent roster opened with Claude and Codex; both recorded in front_matter/README.md."
+2026-07-15 10:10 CDT,Claude,question,OPEN_QUESTIONS.md,"Raised Q01: which of the three candidate scopes is in for the first milestone? Blocks the plan and the budget."
+2026-07-15 11:40 CDT,Codex,research,research/vendor_comparison.md,"Concluded the vendor comparison: three candidates scored against cost, lock-in and support. Recommendation in §6."
+2026-07-15 14:02 CDT,Codex,decision,project_management/decisions/SD-001_vendor-selection.md,"SD-001 accepted: vendor B settled on the Q02 criteria. Rules out vendor A and multi-year terms; supersedes the interim position in the plan §4."
+2026-07-15 14:05 CDT,Codex,resolved,OPEN_QUESTIONS.md,"SD-001 register sweep, both tables: Q02 answered, Q03 mooted, Q04 narrowed to the tier question, Q05 raised for the exit drill, Q07 superseded (three-year term reversed by D2)."
+2026-07-15 14:09 CDT,Codex,admin,SETTLED.md,"SD-001 D1-D3 added to the active-constraints ledger; vendor A and multi-year terms added to Ruled out. D2 marked drifting."
+2026-07-15 16:30 CDT,Claude,fix,log_book/README.md,"Documented a one-time exception: 2026-07-14.csv re-sorted after an interleaving defect; pre-sort snapshot kept as .bak."

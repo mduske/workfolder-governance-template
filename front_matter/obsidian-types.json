@@ -1,0 +1,19 @@
+{
+  "types": {
+    "title": "text",
+    "aliases": "aliases",
+    "area": "text",
+    "type": "text",
+    "status": "text",
+    "class": "text",
+    "version": "text",
+    "created": "date",
+    "updated": "date",
+    "tags": "tags",
+    "related": "multitext",
+    "description": "text",
+    "created_by": "text",
+    "reviewed_by": "multitext",
+    "cssclasses": "multitext"
+  }
+}
