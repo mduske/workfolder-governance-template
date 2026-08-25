@@ -24,9 +24,16 @@ created_by: <AGENT_NAME>
 # SD-001 — Vendor selection for \<capability\> (EXAMPLE)
 
 > **This is a worked example shipped with the governance template.** It exists to show the
-> shape, length, and tone of a well-formed standing decision — in particular §3, §5 and §6,
-> which are what make it a constraint rather than a record. **Delete this file on adoption**
-> and start your real SD-001 from `_SD_template.md`.
+> shape, length, and tone of a well-formed standing decision — in particular §3, §5, §6 and
+> §8, which are what make it a constraint rather than a record. **Delete this file on
+> adoption** and start your real SD-001 from `_SD_template.md`.
+>
+> **It carries three Version Tracking rows on purpose** — unlike every other file in the
+> template, which ships at 1.0. This one simulates a *record with a history*: two later
+> findings were appended after ratification, and SD-000 G9 requires each to take a Version
+> Tracking row. A version table stopping at 1.0 while §8 carries August entries would
+> demonstrate skipping the mechanic this file is teaching. **Do not "correct" it back to a
+> single row.**
 
 | | |
 |---|---|
