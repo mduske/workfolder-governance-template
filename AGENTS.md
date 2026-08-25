@@ -376,9 +376,10 @@ recording something discovered after acceptance whose only sensible home is the 
 
 **A finding records what was discovered. It never restates, qualifies, narrows, or extends
 a numbered `D`.** If the note changes what a `D` means, what it requires, or who it binds,
-stop — that is a **new standing decision**, not a finding. The decision itself is immutable
-(§9.3); this section is why that immutability does not force a new record for every
-observation.
+stop — that is a **new standing decision**, not a finding. **A finding that fails that test
+is not trimmed until it passes; it is written up as the decision it actually is.** The
+section is deliberately narrow because an appendable block is the obvious route by which
+decision revision re-enters a series built to forbid it (§9.3).
 
 The section is **omitted until there is one** and never carried empty. Each appended
 finding takes a Version Tracking row (§7) and a `log_book/` row (§1). Analysis still goes

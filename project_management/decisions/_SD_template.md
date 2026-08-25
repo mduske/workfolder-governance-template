@@ -153,8 +153,15 @@ whose only sensible home is the record itself (SD-000 G9).
 
 **A finding records what was discovered. It never restates, qualifies, narrows, or extends
 a numbered `D`.** If the note changes what a `D` means, what it requires, or who it binds,
-stop — that is a new standing decision, not a finding. Analysis goes to `research/`, pending
-items to `OPEN_QUESTIONS.md` (G7), mechanics to the domain doc (G8).
+stop — that is a new standing decision, not a finding. **A finding that fails that test is
+not trimmed until it passes; it is written up as the standing decision it actually is.**
+
+| A finding that is… | Goes to |
+|---|---|
+| the analysis behind the decision | `research/` |
+| still an open question | `OPEN_QUESTIONS.md`, as a Q-row (G7) |
+| how the decided thing works | the domain doc |
+| a fact about *this decision* that would otherwise be rediscovered | **here** |
 
 Each appended finding takes a Version Tracking row (`AGENTS.md` §7) and a `log_book/` row
 (§1).

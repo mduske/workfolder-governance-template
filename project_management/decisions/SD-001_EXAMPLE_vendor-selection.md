@@ -140,8 +140,29 @@ D2's constraint is marked `drifting` in `SETTLED.md` until the plan reflects it.
   Accepted as the price of optionality.
 - Two weeks of schedule, absorbed at the front of the milestone.
 
+## 8. Later findings
+
+*(Example — delete with the rest of this file. It exists to show what a finding looks like
+in place, and what it is careful not to do.)*
+
+> **2026-08-03 —** Vendor B's export endpoint is rate-limited to 500 records/minute, which
+> the Q05 drill measured at ~6 hours for a full extract. Not a change to D2 — the annual-term
+> cap stands exactly as written — but a reader planning the drill window should budget a day,
+> not an afternoon. Raised twice by different people before being recorded here.
+
+> **2026-08-14 —** The onboarding fee in §6 is waived for annual commitments, confirmed in
+> writing by the vendor. The budget line is therefore lower than this record states; the
+> plan has been corrected. Recorded here because the figure in §6 will otherwise be
+> re-queried against the invoice.
+
+Note what neither entry does: **neither changes what a `D` requires.** The first would have
+been a new standing decision had it concluded "so D2 should allow a longer term"; instead it
+records a fact and leaves D2 untouched. That is the line in SD-000 G9.
+
 ## Version Tracking
 
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
 | 1.0 | 2026-07-15 | <AGENT_NAME> | Initial record. Settles vendor B (D1), caps commitment at an annual term pending the Q05 exit drill (D2), and rules out a parallel fallback integration (D3). Rules out vendors A and C, multi-year terms, and dual-vendor architecture. Supersedes the provisional vendor-A position in the first-milestone plan §4. Register reconciliation closed Q02, mooted Q03, narrowed Q04, and raised Q05. |
+| 1.1 | 2026-08-03 | <AGENT_NAME> | Later finding appended: vendor B's export endpoint is rate-limited to 500 records/minute, making the Q05 drill a full-day window rather than an afternoon. No decision text altered — a permitted edit under SD-000 G4/G9. |
+| 1.2 | 2026-08-14 | <AGENT_NAME> | Later finding appended: the onboarding fee is waived for annual commitments, confirmed in writing, so the §6 budget line is lower than this record states. No decision text altered. |

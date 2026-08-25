@@ -209,23 +209,40 @@ None of those has a good home. Re-deciding is disproportionate — the decision 
 changing. `research/` holds analysis, not caveats. Left unwritten, the same question is
 re-asked and re-answered indefinitely, which is the cost this whole system exists to avoid.
 
-A record may therefore carry an optional **`## Later findings`** section: dated,
-append-only entries recording something discovered after acceptance whose only sensible
-home is the record itself.
+A record may therefore carry an optional **`## Later findings`** section, placed **last in
+the body, before `## Version Tracking`**. Entries are dated and append-only:
 
 > **YYYY-MM-DD —** What was found, and what it means for a reader of this record.
 
-**A finding records what was discovered. It never restates, qualifies, narrows, or extends
-a numbered `D`.** If the note changes what a `D` means, what it requires, or who it binds,
-stop — that is a **new standing decision**, not a finding. This is the line that keeps G9
-from quietly becoming a way to edit decisions, and it is the one an author under time
-pressure will be tempted to cross.
+**The limit is the whole rule.** A finding records what was *discovered*. It never restates,
+qualifies, narrows, or extends a numbered `D`.
 
-The section is **omitted until there is one** and never carried empty — an empty heading
-invites filler. Each appended finding takes a Version Tracking row (`AGENTS.md` §7) and a
-`log_book/` row (§1); appending one is a permitted edit to an accepted record under G4.
-Analysis still goes to `research/`, pending items to `OPEN_QUESTIONS.md` (G7), mechanics to
-the domain doc (G8).
+> **Test:** if the note changes what a `D` means, what it requires, or who it binds, it is a
+> new standing decision — not a finding.
+
+This is deliberately narrow, because an appendable section is the obvious route by which
+decision revision re-enters a series built to forbid it (**G4**). **A finding that fails the
+test is not trimmed until it passes; it is written up as the standing decision it actually
+is.** That is the sentence an author under time pressure will be tempted to ignore.
+
+**What belongs elsewhere.** This is not a second home for material **G8** already places:
+
+| A finding that is… | Goes to |
+|---|---|
+| the analysis behind the decision | `research/` |
+| still an open question | `OPEN_QUESTIONS.md`, as a Q-row (**G7**) |
+| how the decided thing works | the domain doc |
+| a fact about *this decision* that would otherwise be rediscovered | **here** |
+
+**Mechanics.** Appending a finding is a permitted edit under **G4** — its fourth class — and
+takes a Version Tracking row (`AGENTS.md` §7) and a `log_book/` row (§1) like any other edit
+to an accepted record. The section is omitted while empty rather than carried as a
+placeholder; an empty heading invites filler.
+
+This follows the [MADR template](https://adr.github.io/madr/)'s optional **"More
+Information"** section, which exists for the same purpose — evidence, confirmation, and
+revisit notes accumulated after the outcome was chosen. The name differs because *later
+findings* says when the material arrives, and therefore what it may not do.
 
 ## 3. What this rules out
 
