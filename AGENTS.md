@@ -40,7 +40,14 @@ instructions" field should point here rather than hold its own copy. Edit instru
 **This file states the rules; the folder `README.md` files hold the mechanics.** Each
 section names the document that owns its full convention. That split is deliberate — this
 file is loaded on every session by every agent, so it carries what must be *known*, not
-what can be *looked up*. Keep it under 30 KB; Codex truncates silently above that.
+what can be *looked up*.
+
+**Keep it small, and know why.** Codex caps the **combined** instruction chain — your
+global `~/.codex/AGENTS.md` *plus* every `AGENTS.md` from repository root down to the
+working directory — at **32 KiB** by default (`project_doc_max_bytes`), and **truncates
+silently, with no warning**. This file does not have that ceiling to itself. Treat **25 KB
+as the working limit** so a reader's global file still fits. Nothing enforces this
+automatically: check the byte count whenever you add a section.
 
 <One paragraph: what this project is, who it is for, and what the deliverable is. An agent
 reading only this file should understand the subject well enough to place a new document
@@ -105,9 +112,9 @@ that shows all pending work, so nothing may keep a private one — a standing de
 particular never carries an open-questions table (**§9**).
 
 **Its subject is the work** — what is undecided about *what we are producing*. Pending
-observations about *how we produce it* belong to the Kaizen register (**§12**), which is
-the one sibling to this rule. Where an item has both faces, split it: the subject half is a
-Q-row, the process half a K-row, and each names the other.
+observations about *how we produce it* belong to the Kaizen register (**§12**). Where an
+item has both faces, split it: the subject half is a Q-row, the process half a K-row, and
+each names the other.
 
 `OPEN_QUESTIONS.md` is the **broadening** pole; `SETTLED.md` (§9) is the **narrowing** one.
 Neither works without the other.
@@ -117,14 +124,13 @@ Neither works without the other.
 - Proactively resurface unresolved questions when they become relevant, and flag when a
   pending item is holding up progress. When one closes, move it to `## Closed` and log a
   `resolved` row.
-- **A question closes in one of four ways**, named in the `Disposition` column: `answered`
-  (someone decided it), `moot` (a standing decision closed off the fork, so it is no longer
-  askable), `superseded` (it was answered, and a later decision overturned that answer), or
-  `withdrawn` (it stopped mattering). **Do not record a mooted question as answered** — the
-  next reader will hunt for an answer that was never given.
-- **A closed row is not frozen.** `superseded` is applied to a row already in `## Closed`
-  by a decision that arrives later (§9.4). The original decision text stays intact with a
-  supersession note prepended and the record named in `Ref`. Rows are never deleted.
+- **A question closes in one of four ways**, named in the `Disposition` column: `answered`,
+  `moot`, `superseded`, or `withdrawn`. **Do not record a mooted question as answered** —
+  the next reader will hunt for an answer that was never given, and the fact that a decision
+  removed the question is the more useful record.
+- **A closed row is not frozen.** `superseded` is applied to a row already in `## Closed` by
+  a decision that arrives later (§9.4), with the original text left intact. Rows are never
+  deleted.
 - **Open rows carry a `Constrained by` column** naming the standing-decision constraints
   that already bound the question (§9). A question sitting inside three constraints is much
   smaller than it looks — that is the mechanism working.
@@ -133,12 +139,10 @@ Neither works without the other.
   it touches. **Hard ceiling ~2,000 characters.** Rationale, alternatives, impact maps and
   recommendations live in a referenced research or spec doc; the row links to it.
   **Test:** if the material would still make sense in the referenced doc on its own, it
-  does not belong in the register. The same applies to the `## Closed` table — closed
-  questions are records, not analyses.
+  does not belong in the register. The same applies to the `## Closed` table.
 - **No Q-row introduces its own sub-section under `## Open`;** the table is the only
-  structure there. Where a row needs a pointer to its analysis, it goes under
-  `## Pointers to supporting analysis`, which is a pointer — naming the doc and what lives
-  there — not a summary of it.
+  structure there. A row needing a pointer to its analysis puts it under
+  `## Pointers to supporting analysis` — a pointer, not a summary.
 
 Table schemas, the disposition definitions, and the supersession notation are in
 **`OPEN_QUESTIONS.md`** itself.
@@ -273,9 +277,7 @@ and §3 (the register — what is still *pending*). Those two **broaden**. This 
 A **standing decision** states what is settled. It removes options from the table, current
 work must align to it, and it stays in force until a later standing decision revokes it.
 Records live in `project_management/decisions/` as `SD-<NNN>_<short-slug>.md`, one numbered
-series, each carrying a `class` — `substance`, `policy`, `delivery`, or `process`. One
-series, because a delivery call narrows exactly as a substantive one does and "what is
-settled?" should be one lookup.
+series, each carrying a `class` — `substance`, `policy`, `delivery`, or `process`.
 
 ### 9.1 Reading the settled state — before you propose anything
 
@@ -299,29 +301,23 @@ may propose. If that merging is happening, the ledger has stopped being maintain
 
 ### 9.2 When to write one
 
-When the decision **removes options from the table** — it is expensive to reverse,
-constrains future work, or is one someone will reasonably ask "why?" about in six months.
-Not for a reversible detail, or for something an existing document already settles. The
-test is not "was this important?" but **"does work now have to align to this?"** If nothing
-downstream must change or stay in bounds, it is a `log_book/` row.
+When the decision **removes options from the table**. The test is not "was this important?"
+but **"does work now have to align to this?"** If nothing downstream must change or stay in
+bounds, it is a `log_book/` row.
 
 ### 9.3 Force, and how it ends
 
 **An accepted standing decision is binding and supersedes prior positions on its subject
-wherever they live** — a spec, a policy draft, a published clause, a closed
-`OPEN_QUESTIONS.md` row — named or not. Where another document conflicts, the standing
+wherever they live** — named or not. Where another document conflicts, the standing
 decision is what was decided and the other document is out of date until corrected.
 
-**It can be changed or revoked only by a later standing decision that names it.** An
-accepted record is never edited to say something different and never deleted; the
-superseded record gets `Status: Superseded`, its **Superseded by** filled, and front matter
-`status: superseded`. Permitted edits are typo fixes, broken links, status metadata, and
-appended **later findings** (§9.6) — each a Version Tracking row, not a rewrite.
+**It can be changed or revoked only by a later standing decision that names it.** Permitted
+edits to an accepted record are typo fixes, broken links, status metadata, and appended
+**later findings** (§9.6) — each a Version Tracking row, not a rewrite.
 
-**Every record names what it rules out and what it displaces** — two tables that are the
-point of the artifact, not paperwork attached to it. *What this rules out* is the narrowing
-made legible to someone who was not in the room; *what this supersedes* names the documents
-still saying something else, making the gap between decided and rewritten visible.
+Every record names **what it rules out** (the narrowing, made legible) and **what it
+supersedes** (the documents still saying something else). Both are the point of the
+artifact, not paperwork attached to it. Full rules in `SD-000` G3–G4.
 
 ### 9.4 Accepting one is not complete until the register is reconciled
 
@@ -356,34 +352,25 @@ It replaces nothing else in this file; where they appear to overlap, this file g
 | The analysis behind the decision | `research/` |
 | How the decided thing actually works | the domain doc |
 
-In particular, **a standing decision never carries its own open-questions table.**
-Unresolved items are Q-rows pointing at the record (§3). A record may be accepted while
-items remain open — usually will be — and may state what it explicitly defers; the
-*tracking* of that deferral belongs to the register.
+In particular, **a standing decision never carries its own open-questions table.** A record
+may be accepted while items remain open — usually will be — and may state what it
+explicitly defers; the *tracking* of that deferral belongs to the register.
 
 ### 9.6 Later findings — what arrived after ratification
 
-A record often attracts facts *after* it is accepted: a caveat discovered in use, a
-constraint that turned out to bite differently, a question raised so often it deserves an
-answer in the record itself. These have nowhere good to go. Re-deciding is disproportionate;
-`research/` is where analysis lives, not caveats; and leaving them unwritten means the same
-question is asked and re-answered every few months.
-
-**A record may carry an optional `## Later findings` section**: dated, append-only entries
-recording something discovered after acceptance whose only sensible home is the record.
-
-> **YYYY-MM-DD —** What was found, and what it means for a reader of this record.
+A record may carry an optional **`## Later findings`** section: dated, append-only entries
+recording something discovered after acceptance whose only sensible home is the record —
+a caveat found in use, or the answer to a question that keeps being re-asked.
 
 **A finding records what was discovered. It never restates, qualifies, narrows, or extends
-a numbered `D`.** If the note changes what a `D` means, what it requires, or who it binds,
-stop — that is a **new standing decision**, not a finding. **A finding that fails that test
-is not trimmed until it passes; it is written up as the decision it actually is.** The
-section is deliberately narrow because an appendable block is the obvious route by which
+a numbered `D`.** If it would, that is a **new standing decision**. **A finding that fails
+that test is not trimmed until it passes; it is written up as the decision it actually is.**
+The section is deliberately narrow because an appendable block is the obvious route by which
 decision revision re-enters a series built to forbid it (§9.3).
 
-The section is **omitted until there is one** and never carried empty. Each appended
-finding takes a Version Tracking row (§7) and a `log_book/` row (§1). Analysis still goes
-to `research/`, pending items to `OPEN_QUESTIONS.md` (§3), mechanics to the domain doc.
+Omitted until there is one, never carried empty. Each finding takes a Version Tracking row
+(§7) and a `log_book/` row (§1). Full rule, with the routing table for what belongs
+elsewhere, is `SD-000` G9.
 
 **Writing one.** Start from `project_management/decisions/_SD_template.md`. Conventions and
 the index are in `project_management/decisions/README.md`; the rules are
@@ -422,10 +409,9 @@ Every other section governs the work. **This one governs the governing.**
 
 `kaizen/KAIZEN.md` registers observations about **the system of work**: problems that
 recur, agent writes that collide, documents that drift apart, instructions missing or
-ambiguous when an agent reaches for them, rules costing more than they return. A
-long-running project with written governance produces these reliably, and no other register
-has a place for them — so they are handled as one-offs and the pattern never becomes
-visible.
+ambiguous when an agent reaches for them, rules costing more than they return. No other
+register has a place for these, so they are handled as one-offs and the pattern never
+becomes visible.
 
 **The test, before you write anywhere:**
 
@@ -443,35 +429,32 @@ them (a rule not followed, or unfollowable as written), and the **working enviro
 (tooling, platform, filesystem). **A defect in the content of a project document is a
 Q-row, however much it looks like drift.**
 
-**Raise a K-row on one of six classes** — `race`, `drift`, `gap`, `environment`
-(each counts on first occurrence), `recurrence` or `burden` (each needs a second). Outside
-these, raising is welcome but not required.
+**Raise a K-row on one of six classes** — `race`, `drift`, `gap`, `environment` (each counts
+on first occurrence), `recurrence` or `burden` (each needs a second).
 
 **Three rules, all easy to break by accident:**
 
-- **A suggestion in the register carries no force.** The Suggestion column is non-binding
-  and **no agent may cite a K-row as authority.** Practice changes only when a change lands
-  in this file, a folder `README.md`, a standing decision, or a template — at which point
-  the row moves to `actioned` and names where it landed. A register of unofficial fixes
-  agents begin to follow is a second, unversioned rulebook: the exact drift Kaizen exists
-  to catch, arriving through its own front door.
+- **A suggestion in the register carries no force**, and **no agent may cite a K-row as
+  authority.** Practice changes only when a change lands in this file, a folder `README.md`,
+  a standing decision, or a template — at which point the row moves to `actioned` and names
+  where it landed. A register of unofficial fixes agents begin to follow is a second,
+  unversioned rulebook: the exact drift Kaizen exists to catch, arriving through its own
+  front door.
 - **There is no obligation to solve.** `watching` and `accepted` are proper dispositions,
-  not backlog. A remedy invented to fill a column is worth less than the blank.
-- **Raising never blocks the work in hand.** Record it and carry on. The one exception is
-  **§2** — if what you noticed is that you are about to act against an established position,
-  stop and surface it now, and open the K-row afterwards.
+  not backlog.
+- **Raising never blocks the work in hand.** The one exception is **§2** — if what you
+  noticed is that you are about to act against an established position, stop and surface it
+  now, and open the K-row afterwards.
 
 **The subject is always the system, never the agent.** A race is a property of the write
-protocol; a rule producing divergent behaviour is an under-specified rule. Naming who did
-it records the wrong subject and teaches nothing.
+protocol; a rule producing divergent behaviour is an under-specified rule.
 
-**Mechanics.** Rows are `K1`, `K2`, …, capped at ~1,200 characters (~300 for Suggestion) —
-analysis goes to its own document in `kaizen/` and the row links to it. Rows are never
-deleted or renumbered; `Status` and `Ref` are edited in place, the `Observation` is not.
-Every raise and status change gets a `kaizen` row in the day's log (§1). **Before editing
-this file, a convention record, or a folder `README.md`, read the `open` and `watching`
-rows** — an instruction being rewritten is the cheapest moment to fix one already known to
-be wrong.
+**Mechanics.** Rows are `K1`, `K2`, …, capped at ~1,200 characters (~300 for Suggestion).
+Rows are never deleted or renumbered; `Status` and `Ref` are edited in place, the
+`Observation` is not. Every raise and status change gets a `kaizen` row in the day's log
+(§1). **Before editing this file, a convention record, or a folder `README.md`, read the
+`open` and `watching` rows** — an instruction being rewritten is the cheapest moment to fix
+one already known to be wrong.
 
 The full convention, exit routes, and five-state lifecycle are in **`kaizen/README.md`**
 (`KZ1`–`KZ10`), which this section summarises.
