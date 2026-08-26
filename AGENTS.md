@@ -33,9 +33,13 @@ These instructions govern how every agent works on the <PROJECT_NAME> project. T
 override default behavior.
 
 **This file is the single canonical source of truth.** Codex loads `AGENTS.md` directly;
-Claude Code loads `CLAUDE.md`, a thin pointer back to this file; any chat-tool "project
-instructions" field should point here rather than hold its own copy. Edit instructions
-**only in this file**, so nothing can drift.
+Claude Code loads `CLAUDE.md`, whose entire body is the `@AGENTS.md` import that inlines this
+file at load time — a plain Markdown link would not, since Claude Code follows the import
+syntax and not links; any chat-tool "project instructions" field should point here rather
+than hold its own copy. Edit instructions **only in this file**, so nothing can drift.
+**Keep every mention of the import token inside backticks**, here and anywhere else this
+file names it: an unbackticked one survives the inlining and Claude Code reads it as a
+second, recursive import.
 
 **This file states the rules; the folder `README.md` files hold the mechanics.** Each
 section names the document that owns its full convention. That split is deliberate — this
@@ -47,7 +51,8 @@ global `~/.codex/AGENTS.md` *plus* every `AGENTS.md` from repository root down t
 working directory — at **32 KiB** by default (`project_doc_max_bytes`), and **truncates
 silently, with no warning**. This file does not have that ceiling to itself. Treat **25 KB
 as the working limit** so a reader's global file still fits. Nothing enforces this
-automatically: check the byte count whenever you add a section.
+automatically: check the byte count whenever you add a section. `CLAUDE.md` inlines this
+same file, and adds almost nothing on top, so the budget is this file's own on both tools.
 
 <One paragraph: what this project is, who it is for, and what the deliverable is. An agent
 reading only this file should understand the subject well enough to place a new document

@@ -189,7 +189,9 @@ Not using Obsidian? Nothing above is required — the schema is valid YAML eithe
    Anything already ruled out goes in the ledger's "Ruled out" table, which is often the
    more useful half on day one.
 5. Tell every agent working the project: **read `AGENTS.md` in full at the start of each
-   session.** For Claude Code, `CLAUDE.md` handles this. For a chat tool with a project
+   session.** For Claude Code, `CLAUDE.md` handles this — its body is the `@AGENTS.md`
+   import, which inlines the canonical file at session start, where a Markdown link would
+   simply not be followed. For a chat tool with a project
    instructions field, point that field at `AGENTS.md` rather than pasting a copy — a
    pasted copy is the drift you are trying to prevent.
 

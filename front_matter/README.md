@@ -305,7 +305,8 @@ When in doubt, include it.
 on every session and a per-version change table would bloat the context:
 
 - **`AGENTS.md`** — the governing project instructions.
-- **`CLAUDE.md`** — the thin pointer file Claude Code loads.
+- **`CLAUDE.md`** — the import wrapper Claude Code loads; its body is a single
+  `@AGENTS.md` import line.
 
 For these two, the per-version change history lives in **`log_book/`** (each material edit
 appends a `fix` / `decision` / `admin` row naming the file) and, when available, in

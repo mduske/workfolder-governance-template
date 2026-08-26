@@ -62,7 +62,7 @@ Two paths, same destination. Both scaffolding files delete themselves at the end
 
 ```
 AGENTS.md                    ← the canonical instruction set; every agent reads it in full
-CLAUDE.md                    ← thin pointer to AGENTS.md, so the two cannot drift
+CLAUDE.md                    ← one-line `@AGENTS.md` import, so the two cannot drift
 OPEN_QUESTIONS.md            ← the live register of everything pending (broadens)
 SETTLED.md                   ← the constraints currently in force (narrows); read before proposing
 OPTIONAL_MODULES.md          ← drop-in conduct sections; copy what applies, then delete
