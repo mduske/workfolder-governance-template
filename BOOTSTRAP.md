@@ -122,8 +122,15 @@ The repo is the memory that survives you — another assistant, or this one in a
 session, must be able to reconstruct the whole picture from these files alone.
 
 1. **`AGENTS.md`** — fill `<PROJECT_NAME>`, `<TIMEZONE>`, the orienting paragraph, and
-   append any optional modules I chose as new sections **at the end** (§12 onward). Never
-   insert one in the middle; other documents cite `AGENTS.md §N` by number.
+   append any optional modules I chose as new sections **at the end, from §13 onward**
+   (§12 is Kaizen — do not overwrite it). Never insert one in the middle; other documents
+   cite `AGENTS.md §N` by number.
+
+   Then **rewrite §11 in place** — do not delete it, or §12 stops being §12. Replace its
+   body with a one-line record of what was adopted (*"Modules adopted: research standards
+   (§13), human-in-the-loop boundaries (§14)."* or *"No optional modules adopted."*), and
+   **remove `- "[[OPTIONAL_MODULES]]"` from the file's `related` list.** §11 currently
+   tells the reader to go and read a file you are about to delete.
 2. **`front_matter/README.md`** — fill the agent roster, extend the `area` vocabulary with
    my domain folders, and adjust the working tag set to fit the subject.
 3. **Domain folders** — create them, each with a `README.md` saying why it exists, what
@@ -169,17 +176,33 @@ Only now. Delete:
 | Example Q-rows and the example pointer subsection | `OPEN_QUESTIONS.md` — every row marked *(Example — delete.)*, in both the Open and Closed tables |
 | Example constraint and ruled-out rows | `SETTLED.md` — every row marked *(Example — delete.)* |
 | The module menu, **once you have copied the chosen ones into `AGENTS.md`** | `OPTIONAL_MODULES.md` — an agent follows `AGENTS.md`, not a menu (§11) |
+| **Every surviving reference to the files you just deleted** | See the sweep below — deleting a file does not delete the links to it |
 | The Obsidian type registry, **only if I said no in Q13** | `front_matter/obsidian-types.json` |
 | These two files | `BOOTSTRAP.md` and `SETUP.md` |
 
 **Keep** `front_matter/_template.md` and `project_management/decisions/_SD_template.md` —
 those are working templates, not examples. Keep `SD-000`; it is the convention itself.
 
-Then **update `README.md`**, which survives adoption as the explanation of how the system
-works: its "What's in the box" map still lists everything you just deleted, and its "Start
-here" section still points at two files that no longer exist. Rewrite the map to match what
-remains, replace "Start here" with a one-line note that setup is complete, and add the
-project's own domain folders.
+**Then sweep the references, which deletion does not do for you.** `AGENTS.md` and
+`README.md` both survive adoption and both point at files you have just removed. Search
+the whole project for each deleted filename — `OPTIONAL_MODULES`, `BOOTSTRAP`, `SETUP`,
+`_template_design`, `SD-001_EXAMPLE`, `csv.example` — and clear every hit. **Four
+files survive adoption carrying them:**
+
+- **`AGENTS.md`** — the `related` list (`[[OPTIONAL_MODULES]]` is a wikilink that breaks
+  the moment the file goes), and §11's body per Phase 2 above.
+- **`README.md`** — the `related` list, the "Start here" section (it points at two files
+  that no longer exist), the "What's in the box" map, and the design note near the end that
+  cites `_template_design/`. Rewrite the map to match what actually remains and add the
+  project's own domain folders; replace "Start here" with a one-line note that setup is
+  complete.
+- **`log_book/README.md`** — the closing sentence of its Example section naming
+  `YYYY-MM-DD.csv.example`. The inline example above it stays.
+- **`project_management/decisions/README.md`** — the `SD-001` row in its Index table.
+
+A deleted file leaves live links behind in Obsidian and dead instructions behind for the
+next agent. **This step is the one most often skipped**, because the files are gone and the
+job looks finished.
 
 Also **rewrite `AGENTS.md` §11**, which as shipped describes the module menu you just
 deleted: replace its body with a short note that the modules were chosen at adoption and
@@ -198,6 +221,12 @@ Check, and fix anything that fails:
   two `_template.md` files, where they are deliberate.
 - **No examples left.** Search for `EXAMPLE`, `Example — delete`, and `<capability>`. Zero
   hits.
+- **No references to deleted files.** Search for `OPTIONAL_MODULES`, `BOOTSTRAP`, `SETUP`,
+  `_template_design`, `SD-001_EXAMPLE`, `csv.example`. **Zero hits, including inside
+  `related:` lists and the `README.md` map.** A surviving `[[OPTIONAL_MODULES]]` is a
+  broken link; a surviving §11 telling the reader to consult it is a dead instruction.
+- **§11 rewritten, not deleted** — confirm §12 is still §12 and the section records what
+  was adopted rather than describing a menu.
 - **Front matter valid on every `.md`** — required fields present, dates **unquoted**,
   `version` **quoted**, lists in block style, `related` entries as quoted wikilinks that
   resolve to a real file or alias.

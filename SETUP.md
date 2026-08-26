@@ -83,12 +83,13 @@ and `operations/`. Keep what applies:
 ## 3. Choose your optional modules
 
 Read `OPTIONAL_MODULES.md`. Copy the sections that apply into `AGENTS.md` as **appended**
-sections (§12, §13, …), adjust the bracketed parts, then **delete `OPTIONAL_MODULES.md`**.
+sections (**§13, §14, …** — §12 is Kaizen; do not overwrite it), adjust the bracketed parts,
+then **delete `OPTIONAL_MODULES.md`**.
 
-Then **rewrite `AGENTS.md` §11** — as shipped it describes the menu file you just deleted.
-Replace its body with a short note that the modules were chosen at adoption and that the
-sections from §12 onward are the ones this project adopted. Keep the §11 heading so the
-numbering stays stable.
+Then **rewrite `AGENTS.md` §11 in place** — do not delete it, or §12 stops being §12.
+Replace its body with a one-line record of what was adopted, and **remove
+`- "[[OPTIONAL_MODULES]]"` from the file's `related` list.** As it ships, §11 tells the
+reader to consult a file you have just deleted.
 
 Most non-code projects want at least **C (research standards)** and **F (human-in-the-loop
 boundaries)**. Projects with a review requirement want **D**. Projects touching client or
@@ -114,9 +115,24 @@ Shipped to show shape and tone; all clearly marked:
 Keep the templates: `front_matter/_template.md` and
 `project_management/decisions/_SD_template.md`.
 
-Then update `README.md` — it stays as the explanation of how the system works, but its
-"What's in the box" map and "Start here" section both still describe files you have just
-deleted.
+**Then sweep the references — deleting a file does not delete the links to it.** Search the
+project for `OPTIONAL_MODULES`, `BOOTSTRAP`, `SETUP`, `_template_design`, `SD-001_EXAMPLE`
+and `csv.example`, and clear every hit. **Four files survive adoption carrying them:**
+
+- **`AGENTS.md`** — the `related` list (`[[OPTIONAL_MODULES]]` is a wikilink that breaks
+  the moment the file goes), and §11's body per Phase 2 above.
+- **`README.md`** — the `related` list, the "Start here" section (it points at two files
+  that no longer exist), the "What's in the box" map, and the design note near the end that
+  cites `_template_design/`. Rewrite the map to match what actually remains and add the
+  project's own domain folders; replace "Start here" with a one-line note that setup is
+  complete.
+- **`log_book/README.md`** — the closing sentence of its Example section naming
+  `YYYY-MM-DD.csv.example`. The inline example above it stays.
+- **`project_management/decisions/README.md`** — the `SD-001` row in its Index table.
+
+A surviving `[[OPTIONAL_MODULES]]` is a broken link in Obsidian; a surviving §11 is a dead
+instruction for the next agent. This is the step most often missed, because the files are
+gone and the job looks done.
 
 **Adoption edits are part of instantiating v1.0, not a material revision.** Filling
 placeholders, choosing modules, and rewriting the `README.md` map all happen before the

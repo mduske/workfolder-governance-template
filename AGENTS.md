@@ -398,10 +398,20 @@ This governance works with one assistant and is *designed* for several.
 ## 11. Optional modules
 
 Domain-specific conduct rules — engineering posture, marketing-team simulation, research
-standards and similar — are **not** part of this core file. They live in
+standards and similar — are **not** part of this core file. They ship in
 `OPTIONAL_MODULES.md` as drop-in sections. Copy the ones this project needs in as appended
-sections (§13 onward, per the stable-numbering rule), then delete `OPTIONAL_MODULES.md`. Do
-not leave a module referenced but uncopied: an agent follows this file, not a menu.
+sections (**§13 onward** — §12 is Kaizen), then delete `OPTIONAL_MODULES.md`. Do not leave
+a module referenced but uncopied: an agent follows this file, not a menu.
+
+> **This section is scaffolding — rewrite it during setup, do not leave it as it stands.**
+> Once you have chosen, replace the paragraph above with a one-line record of what was
+> adopted, e.g. *"Modules adopted: research standards (§13), human-in-the-loop boundaries
+> (§14). None others apply."* — or *"No optional modules adopted."*
+>
+> Then remove **`- "[[OPTIONAL_MODULES]]"`** from this file's `related` list, or it becomes
+> a broken link the moment the menu is deleted.
+>
+> **Rewrite in place; do not delete the section** — §12 must stay §12 (stable numbering).
 
 ## 12. Kaizen — the register of how we work (`kaizen/`)
 
