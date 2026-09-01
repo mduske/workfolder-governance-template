@@ -3,7 +3,7 @@ title: "project_management/decisions/"
 area: project_management
 type: readme
 status: active
-version: "1.0"
+version: "1.1"
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 tags:
@@ -70,6 +70,11 @@ nothing downstream has to change or stay within bounds, it is a `log_book/` row.
   the metadata table, the section skeleton — including the three sections that make a record
   a constraint rather than a note: **What this rules out**, **Register reconciliation**, and
   **What must now change** — and a closing checklist. Delete the checklist before committing.
+- **A record is drafted as a proposal and takes effect only on acceptance** (SD-000 G10).
+  Drafting produces the file (status `draft` / Proposed in both places), its index row, a
+  `log_book/` row, and Q-rows for open items marked proposed — nothing else: no `SETTLED.md`
+  rows, no register sweep, no downstream edits. Acceptance is the decision owner's act, and
+  the five-item checklist below runs in that session.
 - **File naming:** `SD-<NNN>_<short-slug>.md`. Files prefixed `_` are templates, not
   records, and are not indexed. **IDs are stable and never reused** — including the `D<n>`
   constraint numbers inside a record, which are cited from `SETTLED.md` and from other
@@ -121,3 +126,4 @@ Template: [`_SD_template.md`](_SD_template.md).
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
 | 1.0 | <YYYY-MM-DD> | <AGENT_NAME> | Index and conventions for the `SD` standing-decision series: what belongs here, the four decision classes, the naming and stable-ID rules, and the five-item checklist for accepting a record. |
+| 1.1 | <YYYY-MM-DD> | <AGENT_NAME> | Added the draft-by-default convention bullet (SD-000 G10): a record is drafted as a proposal and takes effect only on the decision owner's acceptance — drafting produces the file, index row, log row and proposed-flagged Q-rows, while the ledger, sweep and downstream edits run at acceptance. The five-item acceptance checklist is unchanged and now runs at acceptance only. |

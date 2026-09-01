@@ -4,7 +4,9 @@ aliases:                 # REQUIRED — this is what makes [[SD-NNN]] resolve
   - SD-NNN
 area: project_management
 type: decision-record
-status: decided          # draft while Proposed; decided once Accepted; superseded when replaced
+status: draft            # ALWAYS draft while Proposed; decided once Accepted; superseded when
+                         # replaced. A new record is created as `draft` and flips only on the
+                         # decision owner's acceptance (SD-000 G10).
 class: substance         # substance | policy | delivery | process
 version: "1.0"
 created: YYYY-MM-DD      # unquoted
@@ -26,9 +28,9 @@ created_by: <AGENT_NAME>   # a name from the roster in front_matter/README.md
 
 | | |
 |---|---|
-| **Status** | Accepted |
+| **Status** | Proposed — not yet binding (SD-000 G10) |
 | **Class** | substance |
-| **Date** | YYYY-MM-DD |
+| **Date** | YYYY-MM-DD (drafting date — advance to the acceptance date on ratification) |
 | **Decision owner** | <OWNER_NAME> |
 | **Applies to** | <scope> |
 | **Supersedes** | <SD-NNN, or the prior position and where it lives, or —> |
@@ -36,8 +38,8 @@ created_by: <AGENT_NAME>   # a name from the roster in front_matter/README.md
 | **Governed by** | [SD-000](SD-000_standing-decisions-convention.md) |
 | **Open items** | <Q## in `OPEN_QUESTIONS.md`, or —> |
 
-> Binding per SD-000 G3/G4. Changed or revoked only by a subsequent standing decision
-> naming this one.
+> Not binding while Proposed. On acceptance: binding per SD-000 G3/G4, changed or revoked
+> only by a subsequent standing decision naming this one.
 
 ---
 
@@ -168,20 +170,32 @@ Each appended finding takes a Version Tracking row (`AGENTS.md` §7) and a `log_
 
 ---
 
-> **Before you finish.** A standing decision is not self-contained:
+> **Before you finish — drafting (SD-000 G10).** A draft is a proposal, not a decision:
 >
+> - **A `log_book/` row** naming this file and its `draft` state, per `AGENTS.md` §1.
+> - **A row in the `README.md` index**, status Proposed / `draft`.
+> - **Q-rows for open items** pointing here, marked proposed — **never** an open-questions
+>   table inside this record (SD-000 G7).
+> - **`## 8. Later findings` — delete the section** unless this record already has one. It
+>   is added later, when there is something to add, and never carried empty (SD-000 G9).
+> - **Do not** update `SETTLED.md`, run the §5 sweep, edit downstream documents, or retire
+>   a superseded record — those are acceptance-time acts (G10), and running them now
+>   applies a decision the owner has not made.
+>
+> **On acceptance** — the decision owner ratifies, and all of this happens in that session:
+>
+> - **Status → Accepted / `decided` in both places**; the header **Date** advances to the
+>   acceptance date. A Version Tracking row records the flip.
 > - **`SETTLED.md` updated** — constraint rows added to "Active constraints", closed-off
 >   options added to "Ruled out". A decision not in the ledger will not be read (SD-000 G5).
 > - **Register reconciled** — §5 above, completed, not deferred (SD-000 G6), across **both**
->   the Open and Closed tables. Open items remain as Q-rows pointing here; **never** an
->   open-questions table inside this record.
-> - **A `decision` row in the day's `log_book/` CSV** naming this file, per `AGENTS.md` §1.
-> - **A row in the `README.md` index** in this folder.
-> - **`## 8. Later findings` — delete the section** unless this record already has one. It
->   is added later, when there is something to add, and never carried empty (SD-000 G9).
+>   the Open and Closed tables.
+> - **The §6 "What must now change" edits are applied**, or a named owner and date recorded.
 > - **The superseded record, if any**, gets `Status: Superseded`, its **Superseded by**
 >   field filled, front matter `status: superseded`, and its constraint rows moved to the
 >   superseded table in `SETTLED.md`.
+> - **A `decision` row in the day's `log_book/` CSV** recording the ratification, and the
+>   index row updated to Accepted.
 >
 > Delete this block before committing.
 

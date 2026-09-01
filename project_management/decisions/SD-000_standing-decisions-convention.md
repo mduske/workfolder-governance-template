@@ -6,7 +6,7 @@ area: project_management
 type: decision-record
 status: decided
 class: process
-version: "1.0"
+version: "1.1"
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 tags:
@@ -244,6 +244,22 @@ Information"** section, which exists for the same purpose — evidence, confirma
 revisit notes accumulated after the outcome was chosen. The name differs because *later
 findings* says when the material arrives, and therefore what it may not do.
 
+### G10 — A record is drafted as a proposal, and takes effect only on acceptance
+
+A new standing decision is written as **`draft`** (header **Status**: Proposed) and stays
+there until the decision owner accepts it. A draft is a proposal: it is not binding,
+**G3** does not yet apply, it rules nothing out, and no other document changes on the
+strength of it.
+
+| At drafting | At acceptance (the decision owner ratifies — same session) |
+|---|---|
+| File from `_SD_template.md`, `draft` / Proposed in both status places. | Status flips to `decided` / Accepted in both places; the header **Date** advances to the acceptance date. |
+| Index row, a `log_book/` row naming the file and its `draft` state, Q-rows for open items marked proposed. | `SETTLED.md` gains the constraint and ruled-out rows (**G5**); the **G6** sweep runs across both register tables; the "What must now change" edits are applied; any superseded record is retired (**G4**); a `decision` row records the ratification. |
+
+A record created as Accepted has been ratified by its author, who is not the decision
+owner. The template defaults to `draft`; the ledger rows, the sweep and the downstream
+edits are what a decision *does*, and they must not run ahead of it.
+
 ## 3. What this rules out
 
 | Ruled out | Reopening requires |
@@ -253,6 +269,7 @@ findings* says when the material arrives, and therefore what it may not do.
 | Accepting a decision and reconciling the register later. | A standing decision superseding G6. |
 | Editing an accepted decision to say something different. | Nothing — this is never available; write a superseding record instead (G4). |
 | Using a later finding to qualify, narrow or extend a `D`. | Nothing — that is a new standing decision, not a finding (G9). |
+| Creating a record as Accepted, or applying its effects (ledger rows, sweep, downstream edits) before acceptance. | A standing decision superseding G10. |
 
 ## 4. What this supersedes
 
@@ -303,3 +320,4 @@ project missing any of them is not running this convention:
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
 | 1.0 | <YYYY-MM-DD> | <AGENT_NAME> | Initial record. Establishes the single classed `SD-<NNN>` series (G1), that a standing decision's function is to narrow and it must name what it rules out (G2), that accepted decisions bind and supersede prior positions with drift tracked rather than hidden (G3), that only a later decision can revoke one (G4), that `SETTLED.md` is the combined current state and an index rather than a second source of truth (G5), that reconciling the register is blocking and the answered/moot distinction must not be collapsed (G6), that open questions stay in the register (G7), and that `AGENTS.md` governs everything surrounding the record (G8). Context section states the failure being prevented: an agent working in good faith on a register question that was settled weeks earlier. |
+| 1.1 | <YYYY-MM-DD> | <AGENT_NAME> | **G10 added: a record is drafted as a proposal and takes effect only on acceptance.** Drafting produces the file, index row, log row and proposed-flagged Q-rows; the ledger rows, the G6 sweep, the downstream edits and any supersession retirement are acceptance-time acts, so a decision's effects never precede the decision. The template now defaults to `draft` / Proposed, and "What this rules out" gained the matching row. G1–G9 untouched. |

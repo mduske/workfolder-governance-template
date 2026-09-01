@@ -5,7 +5,7 @@ aliases:
 area: meta
 type: instructions
 status: active
-version: "1.0"
+version: "1.1"
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 tags:
@@ -323,6 +323,14 @@ edits to an accepted record are typo fixes, broken links, status metadata, and a
 Every record names **what it rules out** (the narrowing, made legible) and **what it
 supersedes** (the documents still saying something else). Both are the point of the
 artifact, not paperwork attached to it. Full rules in `SD-000` G3–G4.
+
+**A record is created as `draft` (Proposed) and takes effect only on acceptance.**
+Drafting produces the file, its index row, a log row, and Q-rows for open items — nothing
+else: no `SETTLED.md` rows, no sweep, no downstream edits. Acceptance is the decision
+owner's act — review first, ratify after — and in that session the status flips to
+Accepted, the date advances, the ledger is updated, the §9.4 sweep runs, and the "What
+must now change" edits land. A record born Accepted has been ratified by its author, who
+is not the owner (SD-000 G10).
 
 ### 9.4 Accepting one is not complete until the register is reconciled
 
